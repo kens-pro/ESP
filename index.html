@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>サイキック・コネクト | 公式パフォーマンスガイド</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* CSS Reset & Basic Styles */
+        :root {
+            --bg-color: #100f1c;
+            --primary-color: #9f50ff;
+            --secondary-color: #00e5ff;
+            --text-color: #f0f0f0;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --border-color: rgba(255, 255, 255, 0.2);
+            --font-title: 'Orbitron', sans-serif;
+            --font-body: 'Poppins', sans-serif;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Container */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header / Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            background: radial-gradient(circle, rgba(28,27,47,0.8) 0%, var(--bg-color) 70%), url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="90">🔮</text></svg>') center/cover no-repeat;
+            background-blend-mode: screen;
+            background-attachment: fixed;
+        }
+
+        .hero h1 {
+            font-family: var(--font-title);
+            font-size: clamp(2.5rem, 10vw, 5rem);
+            color: #fff;
+            text-shadow: 0 0 10px var(--primary-color), 0 0 20px var(--primary-color), 0 0 40px var(--secondary-color);
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: clamp(1rem, 3vw, 1.5rem);
+            max-width: 600px;
+            color: var(--text-color);
+            opacity: 0.9;
+        }
+        
+        .scroll-down {
+            position: absolute;
+            bottom: 30px;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-15px); }
+            60% { transform: translateY(-8px); }
+        }
+
+        /* Section Styles */
+        .section {
+            padding: 80px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .section:last-child {
+            border-bottom: none;
+        }
+
+        .section-title {
+            font-family: var(--font-title);
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 50px;
+            color: var(--secondary-color);
+            text-shadow: 0 0 10px var(--secondary-color);
+        }
+
+        /* Cast Section */
+        .cast-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .cast-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .cast-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3), 0 0 20px var(--primary-color);
+        }
+
+        .cast-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            line-height: 1;
+        }
+
+        .cast-card h3 {
+            font-size: 1.5rem;
+            color: var(--secondary-color);
+            margin-bottom: 10px;
+        }
+
+        .cast-card p {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        /* Flow Section */
+        .flow-steps {
+            list-style: none;
+            position: relative;
+        }
+        
+        .flow-steps::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 20px;
+            height: 100%;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--primary-color), var(--secondary-color));
+        }
+
+        .flow-step {
+            margin-left: 50px;
+            padding-bottom: 40px;
+            position: relative;
+        }
+        
+        .flow-step:last-child {
+            padding-bottom: 0;
+        }
+
+        .flow-step::before {
+            content: attr(data-step);
+            position: absolute;
+            left: -50px;
+            top: -5px;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background-color: var(--primary-color);
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: var(--font-title);
+            font-weight: bold;
+            border: 2px solid var(--bg-color);
+            box-shadow: 0 0 15px var(--primary-color);
+        }
+
+        .flow-step h3 {
+            font-size: 1.4rem;
+            color: var(--text-color);
+            margin-bottom: 5px;
+        }
+
+        /* Secret Section */
+        .secret-box {
+            background: var(--card-bg);
+            border: 1px dashed var(--primary-color);
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+        }
+
+        #secret-toggle {
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            margin-bottom: 20px;
+        }
+        
+        #secret-toggle:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px var(--primary-color);
+        }
+
+        #secret-content {
+            display: none;
+            margin-top: 20px;
+        }
+
+        .rule-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+            text-align: center;
+        }
+        
+        .rule-item {
+            background: rgba(0,0,0,0.3);
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 1.1rem;
+        }
+        
+        .rule-item .number {
+            font-family: var(--font-title);
+            font-size: 1.5rem;
+            color: var(--secondary-color);
+        }
+        
+        .rule-item .note {
+            font-size: 1.2rem;
+            color: var(--text-color);
+        }
+
+        /* Script Section */
+        .script-container details {
+            background: var(--card-bg);
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+        }
+
+        .script-container summary {
+            padding: 20px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background-color 0.3s;
+        }
+        
+        .script-container summary:hover {
+            background-color: rgba(255,255,255,0.1);
+        }
+
+        .script-container summary::after {
+            content: '+';
+            font-size: 2rem;
+            font-weight: 300;
+            transition: transform 0.3s ease;
+        }
+
+        .script-container details[open] summary::after {
+            transform: rotate(45deg);
+        }
+        
+        .script-content {
+            padding: 0 20px 20px 20px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .dialogue {
+            margin-bottom: 15px;
+            padding-left: 15px;
+            border-left: 3px solid;
+        }
+        
+        .dialogue.mc { border-color: var(--primary-color); }
+        .dialogue.answerer { border-color: var(--secondary-color); }
+        .dialogue.direction { border-color: #f39c12; }
+
+        .dialogue strong {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+        
+        .dialogue.mc strong { color: var(--primary-color); }
+        .dialogue.answerer strong { color: var(--secondary-color); }
+        .dialogue.direction strong { color: #f39c12; }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        /* Fade-in Animation */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .fade-in.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero">
+        <h1 class="fade-in">PSYCHIC CONNECT</h1>
+        <p class="fade-in">あなたの常識が、音楽と奇跡によって覆される一夜。</p>
+        <div class="scroll-down">SCROLL ▼</div>
+    </header>
+
+    <main>
+        <section id="about" class="section container">
+            <h2 class="section-title fade-in">ABOUT THE SHOW</h2>
+            <p class="fade-in" style="text-align: center; max-width: 700px; margin: 0 auto;">
+                『サイキック・コネクト』へようこそ。
+                これは単なるマジックショーではありません。目隠しをした超能力少年が、観客の"想い"を読み取り、選ばれた数字を完璧に当てるという、驚異のパフォーマンスです。
+                会場に流れる音楽、皆様の集中力、そして少年の不思議な力。すべてが繋がったとき、あなたは常識を超えた奇跡の目撃者となります。
+            </p>
+        </section>
+
+        <section id="cast" class="section container">
+            <h2 class="section-title fade-in">CAST</h2>
+            <div class="cast-grid">
+                <div class="cast-card fade-in">
+                    <div class="cast-icon">🎤</div>
+                    <h3>司会者 (MC)</h3>
+                    <p>ショーの案内人。巧みな話術で観客を不思議な世界へと誘い、ショーをドラマチックに演出します。</p>
+                </div>
+                <div class="cast-card fade-in" style="transition-delay: 0.2s;">
+                    <div class="cast-icon">🧠</div>
+                    <h3>回答者 (超能力少年)</h3>
+                    <p>驚異的な感応能力を持つ少年。目隠しをされても、観客の強い"想い"を数字として感じ取ることができます。</p>
+                </div>
+                <div class="cast-card fade-in" style="transition-delay: 0.4s;">
+                    <div class="cast-icon">🎹</div>
+                    <h3>演奏者</h3>
+                    <p>ショーの雰囲気を創り出す謎の音楽家。彼の奏でるメロディは、単なるBGMではないかもしれません…。</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="flow" class="section container">
+            <h2 class="section-title fade-in">SHOW FLOW</h2>
+            <ol class="flow-steps">
+                <li class="flow-step fade-in" data-step="1">
+                    <h3>アイマスク装着</h3>
+                    <p>超能力少年はアイマスクを装着。視覚からの情報は完全にシャットアウトされます。</p>
+                </li>
+                <li class="flow-step fade-in" data-step="2">
+                    <h3>数字の選択</h3>
+                    <p>観客の中から1名が、好きな3桁の数字をフリップボードに書き込みます。</p>
+                </li>
+                <li class="flow-step fade-in" data-step="3">
+                    <h3>シンキングタイム</h3>
+                    <p>会場全体で、選ばれた数字を心の中で強く念じ、その"想い"を少年に送ります。</p>
+                </li>
+                <li class="flow-step fade-in" data-step="4">
+                    <h3>ミュージックスタート</h3>
+                    <p>神秘的な音楽が流れ始めます。この音楽が、皆様の想いを増幅させる触媒となります。</p>
+                </li>
+                <li class="flow-step fade-in" data-step="5">
+                    <h3>奇跡の瞬間</h3>
+                    <p>音楽が終わると、少年は皆様から送られてきた"想い"を読み解き、選ばれた数字を完璧に言い当てます！</p>
+                </li>
+            </ol>
+        </section>
+        
+        <section id="secret" class="section container">
+            <h2 class="section-title fade-in">THE SECRET</h2>
+            <div class="secret-box fade-in">
+                <p>このショーには、観客だけが知らない"秘密のルール"が存在します。<br>奇跡の裏側を覗いてみますか？</p>
+                <br>
+                <button id="secret-toggle">秘密のルールを見る（ネタバレ注意）</button>
+                <div id="secret-content">
+                    <h3>数字と音の対応ルール</h3>
+                    <p>このショーの核心は、数字と音階の間に存在する秘密の対応関係です。演奏者は、観客が選んだ数字をメロディに変換し、BGMに紛れ込ませて演奏します。回答者はそのメロディを聞き取り、数字に再変換しているのです。</p>
+                    <div class="rule-grid">
+                        <div class="rule-item"><span class="number">1</span> = <span class="note">ド</span></div>
+                        <div class="rule-item"><span class="number">2</span> = <span class="note">レ</span></div>
+                        <div class="rule-item"><span class="number">3</span> = <span class="note">ミ</span></div>
+                        <div class="rule-item"><span class="number">4</span> = <span class="note">ファ</span></div>
+                        <div class="rule-item"><span class="number">5</span> = <span class="note">ソ</span></div>
+                        <div class="rule-item"><span class="number">6</span> = <span class="note">ラ</span></div>
+                        <div class="rule-item"><span class="number">7</span> = <span class="note">シ</span></div>
+                        <div class="rule-item"><span class="number">8</span> = <span class="note">高いド</span></div>
+                        <div class="rule-item"><span class="number">9</span> = <span class="note">高いレ</span></div>
+                        <div class="rule-item"><span class="number">0</span> = <span class="note">低いシ</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="script" class="section container">
+            <h2 class="section-title fade-in">PERFORMANCE SCRIPT</h2>
+            <div class="script-container fade-in">
+                <details>
+                    <summary>【オープニング】</summary>
+                    <div class="script-content">
+                        <div class="dialogue mc">
+                            <strong>司会者:</strong>
+                            <p>「皆様、本日はようこそおいでくださいました！ これから皆様には、我々の常識が通用しない、驚くべき世界をご覧いただきます。ご紹介しましょう、特別な力を持つ『超能力少年、〇〇さん』です！」</p>
+                        </div>
+                        <div class="dialogue answerer">
+                            <strong>回答者:</strong>
+                            <p>（ステージに登場し一礼）</p>
+                        </div>
+                         <div class="dialogue mc">
+                            <strong>司会者:</strong>
+                            <p>「〇〇さんは、目で見なくても、そこにいる皆さんの強い『想い』を感じ取ることができる、驚異的な能力の持ち主です。本日は、その力が本物であることを、皆様の前で証明してもらいましょう。〇〇さん、準備はよろしいですか？」</p>
+                        </div>
+                        <div class="dialogue answerer">
+                            <strong>回答者:</strong>
+                            <p>「はい。」</p>
+                        </div>
+                    </div>
+                </details>
+                <details>
+                    <summary>【パフォーマンス本編】</summary>
+                    <div class="script-content">
+                        <div class="dialogue mc">
+                            <strong>司会者:</strong>
+                            <p>「では、〇〇さんにはこのアイマスクを着けてもらいます。これで、こちらの様子は一切見えなくなります。」</p>
+                        </div>
+                        <div class="dialogue direction">
+                            <strong>演出:</strong>
+                            <p>（アイマスクを装着させ、観客にアピール）</p>
+                        </div>
+                        <div class="dialogue mc">
+                            <strong>司会者:</strong>
+                            <p>「さて、ここで皆様の力をお借りします。どなたか、ステージに上がって、お好きな3桁の数字をこのフリップに書いていただけませんか？」</p>
+                        </div>
+                        <div class="dialogue direction">
+                            <strong>演出:</strong>
+                            <p>（観客の一人を誘導し、フリップに大きく数字を書かせる。例：『618』）</p>
+                        </div>
+                         <div class="dialogue mc">
+                            <strong>司会者:</strong>
+                            <p>「ありがとうございます！『618』ですね！ では、この数字を会場の皆様と共有しましょう。〇〇さんには、決して見えないように…。」</p>
+                        </div>
+                        <div class="dialogue direction">
+                            <strong>演出:</strong>
+                            <p>（フリップを観客席全体に見せ、演奏者にも確実に見せる）</p>
+                        </div>
+                        <div class="dialogue mc">
+                            <strong>司会者:</strong>
+                            <p>「さあ、ここからが本番です。会場の皆様、どうかご協力ください！ これから流れる音楽にのせて、心の中で『618、618…』と強く念じ、その想いを〇〇さんに送ってください！ 皆様の集中力が、奇跡を起こす鍵となります！ この時間を『シンキングタイム』と呼びましょう！」</p>
+                            <p>「よろしいでしょうか？ それでは、ミュージック、スタート！」</p>
+                        </div>
+                    </div>
+                </details>
+                <details>
+                    <summary>【演奏パート】</summary>
+                    <div class="script-content">
+                        <div class="dialogue direction">
+                            <strong>演奏者への指示:</strong>
+                            <p><b>イントロ:</b> 場の雰囲気に合うエレクトーンの「イントロ」ボタンで演奏を開始。<br>
+                            <b>メインテーマ（即興）:</b> 提示された数字は『618』。対応するメロディは「ラ・ド・高いド」。このメロディラインが美しく響くコード進行（例: Am→F→G→Cなど）を瞬時に選択し、即興演奏を行う。主旋律の中に「ラー、ドー、高いドー」を、あくまでBGMのメロディの一部であるかのように、自然かつ印象的に演奏する。<br>
+                            <b>エンディング:</b> タイミングよく「エンディング」ボタンを押し、ドラマチックに締めくくる。</p>
+                        </div>
+                    </div>
+                </details>
+                <details>
+                    <summary>【クライマックス】</summary>
+                    <div class="script-content">
+                        <div class="dialogue mc">
+                            <strong>司会者:</strong>
+                            <p>「…ありがとうございました。〇〇さん、会場の皆様からの『想い』…届きましたか？」</p>
+                        </div>
+                        <div class="dialogue answerer">
+                            <strong>回答者:</strong>
+                            <p>「はい…皆さんの想いが、頭の中に…直接響いてきました…。」</p>
+                        </div>
+                        <div class="dialogue mc">
+                            <strong>司会者:</strong>
+                            <p>「皆様の想いが、彼の頭の中にイメージを届けたようです。〇〇さん、恐れずに、頭の中に浮かんだ数字を教えてください。」</p>
+                        </div>
+                        <div class="dialogue answerer">
+                            <strong>回答者:</strong>
+                            <p>「（少しの間）…見えます…。はっきりと…。その数字は…」</p>
+                            <p>「（ゆっくりと、しかしはっきりと）…6…1…8…『618』です！」</p>
+                        </div>
+                        <div class="dialogue mc">
+                            <strong>司会者:</strong>
+                            <p>「その通り！『618』です！ まさに奇跡です！ 皆様、超能力少年〇〇さんと、そして何より、この奇跡を共に起こしてくださった皆様自身に、盛大な拍手をお願いします！」</p>
+                        </div>
+                        <div class="dialogue direction">
+                            <strong>演出:</strong>
+                            <p>（会場、拍手喝采。演奏者、ファンファーレなどを鳴らして盛り上げる）</p>
+                        </div>
+                    </div>
+                </details>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Psychic Connect Performance. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    // Secret content toggle
+    const secretToggle = document.getElementById('secret-toggle');
+    const secretContent = document.getElementById('secret-content');
+
+    if (secretToggle && secretContent) {
+        secretToggle.addEventListener('click', () => {
+            if (secretContent.style.display === 'block') {
+                secretContent.style.display = 'none';
+                secretToggle.textContent = '秘密のルールを見る（ネタバレ注意）';
+            } else {
+                secretContent.style.display = 'block';
+                secretToggle.textContent = '秘密を隠す';
+            }
+        });
+    }
+
+    // Fade-in animation on scroll
+    const fadeElems = document.querySelectorAll('.fade-in');
+    
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+            }
+        });
+    }, {
+        threshold: 0.1
+    });
+
+    fadeElems.forEach(elem => {
+        observer.observe(elem);
+    });
+});
+</script>
+
+</body>
+</html>
